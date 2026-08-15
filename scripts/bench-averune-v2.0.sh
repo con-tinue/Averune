@@ -1,4 +1,5 @@
 #!/usr/bin/env bash
+# Averune v2.0 benchmark runner.
 set -euo pipefail
 
 repo_root="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"

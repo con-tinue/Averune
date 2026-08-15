@@ -273,8 +273,6 @@ AVERUNE_LIVE_SMOKE=1 pytest tests/test_release_smoke.py -q
 | [Skills](docs/skills.md) | `SKILL.md` 目录结构、内置技能和自定义 workflow。 |
 | [Sandbox](docs/sandbox.md) | `run_shell` 隔离模式、backend 选择和文件系统边界。 |
 
-
-
 ## License
 
 MIT

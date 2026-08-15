@@ -37,7 +37,7 @@ def test_engine_drives_real_session_and_persists_event_timeline(tmp_path):
     assert isinstance(agent.engine, Engine)
     assert isinstance(agent.session_event_bus, SessionEventBus)
 
-    answer = agent.ask("ship v3")
+    answer = agent.ask("ship v2")
 
     assert answer == "Done."
     assert agent.session_path.exists()
@@ -85,15 +85,15 @@ def test_plan_mode_allows_only_the_active_plan_artifact_until_plan_is_written(tm
     agent = build_agent(
         tmp_path,
         [
-            '<tool name="write_file" path=".averune/plans/v3-plan.md"><content># Plan\n- Build Engine\n</content></tool>',
+            '<tool name="write_file" path=".averune/plans/v2-plan.md"><content># Plan\n- Build Engine\n</content></tool>',
             "<final>Plan ready.</final>",
         ],
         max_steps=3,
     )
 
-    plan_path = agent.enter_plan_mode("v3")
+    plan_path = agent.enter_plan_mode("v2")
 
-    assert plan_path == ".averune/plans/v3-plan.md"
+    assert plan_path == ".averune/plans/v2-plan.md"
     assert agent.runtime_mode == "plan"
     rejected = agent.run_tool(
         "write_file", {"path": "src.py", "content": "print('no')\n"}
@@ -101,12 +101,12 @@ def test_plan_mode_allows_only_the_active_plan_artifact_until_plan_is_written(tm
     assert "plan mode" in rejected
     assert not (tmp_path / "src.py").exists()
 
-    answer = agent.ask("draft the v3 plan")
+    answer = agent.ask("draft the v2 plan")
 
     assert answer == "Plan ready."
     assert agent.runtime_mode == "default"
     assert (
-        (tmp_path / ".averune" / "plans" / "v3-plan.md")
+        (tmp_path / ".averune" / "plans" / "v2-plan.md")
         .read_text(encoding="utf-8")
         .startswith("# Plan")
     )
@@ -119,13 +119,13 @@ def test_plan_mode_rejects_final_before_the_plan_artifact_exists(tmp_path):
         tmp_path,
         [
             "<final>Looks done.</final>",
-            '<tool name="write_file" path=".averune/plans/v3-plan.md"><content># Plan\n</content></tool>',
+            '<tool name="write_file" path=".averune/plans/v2-plan.md"><content># Plan\n</content></tool>',
             "<final>Now done.</final>",
         ],
         max_steps=3,
     )
 
-    agent.enter_plan_mode("v3")
+    agent.enter_plan_mode("v2")
 
     assert agent.ask("make a plan") == "Now done."
     assert any(

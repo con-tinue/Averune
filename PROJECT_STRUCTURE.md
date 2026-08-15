@@ -39,12 +39,10 @@ CLI / TUI / Slash Command
 ## 二、根目录结构
 
 ```text
-averune-v3/
-|-- assets/                 # README 和文档使用的图片
+averune-v2.0/
 |-- benchmarks/             # 标准化 Agent 基准任务
 |-- docs/                   # 面向使用者的功能文档
 |-- averune/                   # Averune 的核心 Python 源码
-|-- release/                # v3 发布、评审、测试和学习材料
 |-- scripts/                # 实验、指标收集和发布验收脚本
 |-- tests/                  # 单元测试、验收测试和测试夹具
 |-- .env.example            # 环境变量配置示例
@@ -54,10 +52,6 @@ averune-v3/
 |-- README.md               # 项目主说明文档
 `-- PROJECT_STRUCTURE.md    # 本文档
 ```
-
-### `assets/`
-
-存放项目文档使用的静态资源。目前主要是 TUI、REPL、帮助页面和工具调用界面的截图，不参与程序运行。
 
 ### `benchmarks/`
 
@@ -81,21 +75,6 @@ averune-v3/
 
 项目的核心 Python 包，包含运行时、主循环、模型适配、工具、记忆、TUI 和评测代码。详细结构见下一节。
 
-### `release/`
-
-存放 v3 版本的发布材料，不直接参与 Averune 的运行。
-
-`release/v3/` 中主要包括：
-
-- `CHANGELOG.md`：v3 版本变更记录。
-- `README.md`：发布材料入口。
-- `REVIEW.md`：架构评审和项目介绍材料。
-- `TESTING.md`：发布测试范围。
-- `learning/`：按模块组织的源码学习教程和架构图。
-- `testing/`：测试设计、执行记录和人工场景清单。
-
-如果要系统学习源码，可以从 [`release/v3/learning/00-reading-map.md`](release/v3/learning/00-reading-map.md) 开始。
-
 ### `scripts/`
 
 存放测试之外的实验和验收脚本，主要包括：
@@ -106,7 +85,7 @@ averune-v3/
 - Provider 对比实验。
 - 长会话恢复指标收集。
 - LLM Handoff 验证。
-- v3 人工场景发布门禁。
+- v2.0 人工场景发布门禁。
 
 可以把这个目录理解为 Averune 的“实验室和发布流水线”。
 
@@ -381,8 +360,6 @@ evaluation  Benchmark、指标和运行证据
 tests       自动化测试和场景夹具
 scripts     实验、指标收集和发布门禁
 docs        面向使用者的专题文档
-release     v3 发布、评审和源码学习资料
-assets      文档图片资源
 ```
 
 推荐的源码阅读顺序是：

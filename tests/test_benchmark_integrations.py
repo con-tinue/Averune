@@ -251,7 +251,7 @@ exit 0
     completed = subprocess.run(
         [
             "bash",
-            "scripts/bench-averune-v3.sh",
+            "scripts/bench-averune-v2.0.sh",
             "--workspace",
             str(workspace),
             "--prompt-file",

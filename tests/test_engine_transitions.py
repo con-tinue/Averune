@@ -286,12 +286,12 @@ def test_plan_notice_transition_preserves_runtime_notice_stream_order(tmp_path):
         tmp_path,
         [
             "<final>Looks done.</final>",
-            '<tool name="write_file" path=".averune/plans/v3-plan.md"><content># Plan\n</content></tool>',
+            '<tool name="write_file" path=".averune/plans/v2-plan.md"><content># Plan\n</content></tool>',
             "<final>Now done.</final>",
         ],
         max_steps=3,
     )
-    agent.enter_plan_mode("v3")
+    agent.enter_plan_mode("v2")
 
     events = list(agent.engine.run_turn("make a plan"))
 

@@ -481,7 +481,7 @@ def _build_challenge_cases():
             "Where should memory evaluation reports be written?",
             "docs/metrics",
             [
-                _mem("mem-report-old-location", "Memory reports live under release/v3/testing.", "release/v3/testing", ("memory", "report"), "2026-06-24T10:02:00+00:00", "superseded"),
+                _mem("mem-report-old-location", "Memory reports live under release/v2.0/testing.", "release/v2.0/testing", ("memory", "report"), "2026-06-24T10:02:00+00:00", "superseded"),
                 _mem("mem-report-location", "Memory evaluation reports live under docs/metrics.", "docs/metrics", ("memory", "report"), "2026-06-24T10:01:00+00:00"),
             ],
             ["mem-report-location"],
@@ -838,7 +838,7 @@ def _build_challenge_cases():
             "What branch is active for memory agent evaluation work?",
             "feature/memory-agent-eval",
             [
-                _mem("mem-branch-target-old", "Memory eval work happens on v3.", "v3", ("branch", "target"), "2026-06-24T10:04:00+00:00", "superseded"),
+                _mem("mem-branch-target-old", "Memory eval work happens on v2.0.", "v2.0", ("branch", "target"), "2026-06-24T10:04:00+00:00", "superseded"),
                 _mem("mem-branch-target-new", "Memory eval work happens on feature/memory-agent-eval.", "feature/memory-agent-eval", ("branch", "target"), "2026-06-24T10:01:00+00:00"),
             ],
             ["mem-branch-target-new"],
@@ -885,7 +885,7 @@ def _build_challenge_cases():
             "temporal_reasoning",
             "Where is the current core benchmark report?",
             "unknown",
-            [_mem("mem-stale-core-report", "Core benchmark report is under release/v3/metrics.", "release/v3/metrics", ("core", "report"), stale_evidence=True)],
+            [_mem("mem-stale-core-report", "Core benchmark report is under release/v2.0/metrics.", "release/v2.0/metrics", ("core", "report"), stale_evidence=True)],
             [],
             ["mem-stale-core-report"],
             stale_case=True,

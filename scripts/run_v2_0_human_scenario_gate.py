@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Run the prioritized Averune v3 human-scenario gate.
+"""Run the prioritized Averune v2.0 human-scenario gate.
 
 The runner intentionally drives Averune through its public CLI entrypoint. It does
 not import the Averune runtime; verification reads only the files Averune writes.
@@ -58,7 +58,7 @@ class HumanScenarioRunner:
     def __init__(self, args: argparse.Namespace):
         self.args = args
         stamp = datetime.now().strftime("%Y%m%d-%H%M%S")
-        self.output_dir = Path(args.output_dir or Path("/tmp") / "averune-v3-human-scenarios" / stamp).resolve()
+        self.output_dir = Path(args.output_dir or Path("/tmp") / "averune-v2.0-human-scenarios" / stamp).resolve()
         if _is_relative_to(self.output_dir, ROOT):
             raise ValueError(
                 "output-dir must be outside the Averune repo; otherwise Averune discovers "
@@ -1589,7 +1589,7 @@ def to_jsonable(result: ScenarioResult) -> dict:
 
 def render_markdown(summary: dict) -> str:
     lines = [
-        "# Averune v3 Human Scenario Gate",
+        "# Averune v2.0 Human Scenario Gate",
         "",
         f"- status: `{summary['status']}`",
         f"- suite: `{summary['suite']}`",
@@ -1612,7 +1612,7 @@ def render_markdown(summary: dict) -> str:
 
 
 def build_arg_parser() -> argparse.ArgumentParser:
-    parser = argparse.ArgumentParser(description="Run Averune v3 human-scenario release gate.")
+    parser = argparse.ArgumentParser(description="Run Averune v2.0 human-scenario release gate.")
     parser.add_argument("--suite", choices=("gate", "full"), default="gate", help="Run the 12-scenario release gate or all 50 designed scenarios.")
     parser.add_argument("--output-dir", default="", help="Output directory for logs, workspaces, and summary. Must be outside this git repo.")
     parser.add_argument("--config", default=str(DEFAULT_CONFIG), help="Averune config file. Defaults to this repo's ignored .averune.toml.")

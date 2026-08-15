@@ -96,7 +96,7 @@ def test_plan_mode_switches_tool_profile_and_allows_only_active_plan_file(tmp_pa
     agent = build_agent(
         tmp_path,
         [
-            '<tool name="write_file" path=".averune/plans/v3-plan.md"><content># Plan\n- Gate 1\n</content></tool>',
+            '<tool name="write_file" path=".averune/plans/v2-plan.md"><content># Plan\n- Gate 1\n</content></tool>',
             "<final>Plan ready.</final>",
         ],
         max_steps=3,
@@ -104,9 +104,9 @@ def test_plan_mode_switches_tool_profile_and_allows_only_active_plan_file(tmp_pa
 
     assert agent.active_tool_profile.name == "default"
 
-    plan_path = agent.enter_plan_mode("v3")
+    plan_path = agent.enter_plan_mode("v2")
 
-    assert plan_path == ".averune/plans/v3-plan.md"
+    assert plan_path == ".averune/plans/v2-plan.md"
     assert agent.active_tool_profile.name == "plan"
     assert "run_shell" not in agent.active_tool_profile.allowed_tools
 
@@ -115,7 +115,7 @@ def test_plan_mode_switches_tool_profile_and_allows_only_active_plan_file(tmp_pa
     )
     assert (
         rejected
-        == "error: plan mode can only write the active plan artifact (.averune/plans/v3-plan.md)"
+        == "error: plan mode can only write the active plan artifact (.averune/plans/v2-plan.md)"
     )
     assert not (tmp_path / "src.py").exists()
 
@@ -124,7 +124,7 @@ def test_plan_mode_switches_tool_profile_and_allows_only_active_plan_file(tmp_pa
     assert answer == "Plan ready."
     assert agent.active_tool_profile.name == "default"
     assert (
-        (tmp_path / ".averune" / "plans" / "v3-plan.md")
+        (tmp_path / ".averune" / "plans" / "v2-plan.md")
         .read_text(encoding="utf-8")
         .startswith("# Plan")
     )
